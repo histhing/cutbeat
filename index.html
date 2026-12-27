@@ -1,0 +1,110 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>컷비트 v1.2 · AI 웹툰 스튜디오</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101017;color:#f5f4ff;font:15px/1.55 "Malgun Gothic",sans-serif;--mint:#62f5cb;--vio:#b89aff}header,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:14px 4%;border-bottom:1px solid #30303f;background:#17171f}b{font-size:23px;letter-spacing:-1px}i{background:var(--mint);color:#12121c;padding:3px 8px;border-radius:9px;margin-right:7px}small,p,label{color:#babaCE;font-size:13px}button,input,select,textarea{border:1px solid #39394b;background:#292937;color:white;font:inherit;padding:10px 12px;border-radius:10px;min-width:0}button{font-weight:bold;cursor:pointer;font-size:14px}button:hover{border-color:var(--mint);filter:brightness(1.13)}.mint{background:var(--mint);color:#111626}.purple{background:#7953e9}input,select,textarea{background:#13131d;width:100%;margin:5px 0 10px}input[type=range]{accent-color:var(--vio);padding:0}main{max-width:1340px;margin:auto;padding:24px 4%;display:grid;grid-template-columns:1.8fr 1fr;gap:24px}aside,section{min-width:0}aside{background:#1b1b27;padding:18px;border-radius:18px;border:1px solid #313142;align-self:start}nav{gap:0;margin-bottom:18px}nav button{flex:1;border:0;border-radius:0;border-bottom:2px solid #383747;background:transparent;color:#a8a7bb;padding:10px 2px}nav .on{border-color:var(--mint);color:var(--mint)}h2{font-size:19px;margin:8px 0 12px}h3{font-size:14px;color:var(--vio);margin:18px 0 8px}.grow{flex:1}.wide{width:100%}canvas{width:100%;display:block;border-radius:14px}#screen{touch-action:none;cursor:move}#strip{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}#strip button{position:relative;padding:3px;background:#1b1c26;border:2px solid transparent}#strip canvas{border-radius:6px}#strip .on{border-color:var(--mint)}#strip span{position:absolute;left:5px;top:5px;background:#111220cf;padding:1px 6px;border-radius:5px;font-size:11px}.controls{margin:12px 0 20px}.controls input{margin:0}#name{font-weight:bold;font-size:21px;background:none;border:1px solid transparent;padding-left:0}#name:hover{border-color:#45455d}#msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#ebe6ff;color:#1e1639;padding:12px 22px;border-radius:14px;z-index:10}#msg:empty,[hidden]{display:none!important}textarea{resize:vertical}#story{color:var(--mint)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}#bar{height:4px;background:#353544;border-radius:4px;overflow:hidden}#fill{background:var(--mint);height:100%}details{margin-top:16px;color:#c1c1d6;font-size:13px}summary{cursor:pointer}dialog{background:#232331;color:white;border:1px solid #535169;border-radius:18px;width:min(430px,94vw)}dialog::backdrop{background:#080816cc}@media(max-width:850px){main{grid-template-columns:1fr;padding:12px}header small{display:none}header{gap:5px}button{font-size:13px;padding:9px}b{font-size:19px}}
+</style>
+<header><b><i>▶</i>컷비트</b><small>AI 웹툰 스튜디오 · v1.2</small><div class=grow></div><button onclick="resetAll()">새 작품</button><button onclick="$('guide').showModal()">사용법</button><button class=mint onclick="$('save').showModal()">↓ 작품 저장</button></header>
+<main><section><div class=row><input id=name class=grow maxlength=36 value="우주로 간 급식 원정대" aria-label="작품 제목"><small id=count></small></div>
+<canvas id=screen width=1280 height=720></canvas>
+<div class="row controls"><button class=purple id=play onclick="run(false)">▶ 재생</button><div id=bar class=grow><div id=fill></div></div><small id=clock>00:00 / 00:20</small><button onclick="stop()">■ 정지</button></div>
+<div class=row><h2 class=grow>장면 선택</h2><small>한 컷에 5초씩 · 총 20초</small></div><div id=strip></div>
+<div class="row controls"><button class=grow onclick="pick('split')">⊞ 2×2 이미지 나누기</button><button class=grow onclick="pick('many')">＋ 이미지 4장 한 번에</button></div>
+<small>예시 그림으로 먼저 연습해 보세요. 한 장씩 바꿀 때는 장면을 선택하고 ‘이미지 교체’를 누르세요.</small>
+</section>
+<aside><nav><button onclick="tab(0)">✦ AI 기획</button><button onclick="tab(1)">▣ 컷 편집</button><button onclick="tab(2)">♫ 음악</button></nav>
+<div id=p0 hidden><div class=row><h2 class=grow>오늘의 미션</h2><button class=purple id=dice onclick="roll()">⚄ 랜덤 뽑기</button></div>
+<label>사건<input id=topic value="급식 시간에 우주로 날아갔다"></label>
+<div class=grid><label>장르<input id=genre value="SF 코미디"></label><label>그림체<input id=styleName value="한국 웹툰"></label></div>
+<label>주인공 예시<select id=heroChoice>
+<option>우주 고양이</option><option>새내기 고등학생</option><option>시간 여행자</option><option>밴드 보컬</option><option>급식실 히어로</option><option>게임 속 마법사</option><option>전학생 로봇</option><option>탐정 햄스터</option><option>직접 설정</option></select></label>
+<label>주인공과 외모 · 자유롭게 수정하세요<textarea id=hero rows=2 placeholder="예) 빨간 운동화를 신은 아기 공룡">보라색 우주복을 입은 주황 고양이</textarea></label>
+<label><span id=sceneLabel>꼭 넣을 장면 (선택)</span><input id=action placeholder="예) 달에서 빈 도시락을 보고 울먹인다"></label>
+<small id=sceneHint></small><select id=kind><option>4컷 이미지 한 장</option><option>선택한 한 컷</option><option>스토리와 대사</option></select>
+<label>AI에게 보낼 요청문 · 직접 수정 가능<textarea id=prompt rows=5></textarea></label><button class="mint wide" onclick="copyText('prompt')">요청문 복사</button><p>학교에서 사용하는 생성형 AI에 붙여넣고 그림을 저장하세요. 4컷은 왼쪽 아래 ‘2×2 이미지 나누기’로 불러오세요. 위 조건을 바꾸면 요청문이 다시 작성됩니다.</p><button class="wide purple" onclick="nextTab(1)">다음 단계 → 컷 편집하기</button></div>
+<div id=p1><div class=row><h2 class=grow id=which></h2><button class=purple onclick="pick('one')">＋ 이미지 교체</button></div>
+<label>그림 맞춤<select id=fit><option>화면 채우기</option><option>전체 보이기</option></select></label>
+<label>대사 <small>· 최대 42자</small><textarea id=line rows=2 maxlength=42></textarea></label>
+<label>글자 모양<select id=mode><option>말풍선</option><option>영화 자막</option><option>강조 글씨</option></select></label>
+<label>글자 크기<input type=range min=30 max=72 id=size></label>
+<p>화면을 클릭하거나 드래그해서 글자를 옮겨 보세요.</p>
+<div class=row><button class=grow onclick="move(-1)">← 앞 컷과 교환</button><button class=grow onclick="move(1)">뒤 컷과 교환 →</button></div>
+<button class="wide purple" onclick="nextTab(2)">다음 단계 → 배경음악 넣기</button></div>
+<div id=p2 hidden><h2>배경음악</h2><button class="purple wide" onclick="$('song').click()">＋ 음악 불러오기 · MP3 / WAV</button><p id=track>선택한 음악이 없어요.</p><label>음악 시작 지점 <span id=offset></span><input type=range min=0 max=0 value=0 step=.1 id=start></label><label>음량<input type=range min=0 max=100 value=65 id=volume></label><button onclick="clearAudio()">음악 제거</button>
+<h3>AI 음악 요청문</h3><select id=mood><option>청량한 K-POP 댄스</option><option>비장한 오케스트라</option><option>신나는 트로트</option><option>아련한 청춘 밴드</option><option>긴장감 있는 공포 음악</option><option>강렬한 힙합</option></select>
+<textarea id=musicPrompt rows=4></textarea><button class=wide onclick="copyText('musicPrompt')">음악 요청문 복사</button><p>사용이 허용된 AI 작곡 도구에서 만든 음악이나 선생님이 제공한 음원을 사용하세요. 짧은 음악은 반복됩니다.</p><button class='wide mint' onclick="$('save').showModal()">작품 저장하기 →</button></div>
+<details><summary>저장과 개인정보 안내</summary>작업은 이 탭 안에서만 유지돼요. 새로고침 전에 저장하세요. 실명이나 친구 사진은 쓰지 마세요. 다운로드한 작품만 선생님께 제출하세요.</details></aside></main>
+<dialog id=guide><h2>처음 만드는 20초 웹툰</h2>① AI 기획에서 사건을 뽑고 주인공을 정하세요.<p>② 요청문을 복사해 외부 AI에서 이미지를 만드세요. 2×2 그림은 같은 크기의 네 칸으로 준비하세요.</p>③ 그림을 불러와 각 컷을 누르고 대사를 바꾸세요.<p>④ 음악을 넣고 재생해 본 뒤 작품 저장을 누르세요.</p>⑤ 다운로드한 파일을 열어 확인한 뒤 제출하세요.<br><br><button class=mint onclick="$('guide').close()">시작하기</button></dialog>
+<dialog id=save><h2>작품 저장</h2><p id=summary></p><button class="wide mint" onclick="$('save').close();run(true)">영상 저장 · WebM</button><p>저장하는 20초 동안 이 탭을 열어 두세요. Chrome 또는 Edge를 권장합니다.</p><button class=wide onclick="png()">4컷 이미지 저장 · PNG</button><p>이미지에는 음악이 포함되지 않아요.</p><button onclick="$('save').close()">닫기</button></dialog>
+<input hidden type=file id=files accept="image/png,image/jpeg,image/webp"><input hidden type=file id=song accept="audio/*"><div id=msg role=status></div>
+<script>
+const $=id=>document.getElementById(id),v=id=>$(id).value,screenC=$('screen'),ctx=screenC.getContext('2d'),ids=['line','mode','size','fit']
+let index=0,cuts=[],dirty=false,ac,buf,src,gain,frame,rec,timer,busy=false,active=false,op
+function say(s){clearTimeout(timer);$('msg').textContent=s;timer=setTimeout(()=>$('msg').textContent='',3600)}
+function make(w=1280,h=720){return Object.assign(document.createElement('canvas'),{width:w,height:h})}
+function sample(n){
+let a=make(),g=a.getContext('2d'),colors=['#6d48c2','#2847a8','#ba376e','#23618d'],bg=g.createLinearGradient(0,0,1050,720)
+bg.addColorStop(0,'#110f3b');bg.addColorStop(1,colors[n]);g.fillStyle=bg;g.fillRect(0,0,1280,720)
+function oval(x,y,r,h,c,l=0,t=0){g.beginPath();g.ellipse(x,y,r,h,t,0,7);g.fillStyle=c;g.fill();if(l){g.lineWidth=l;g.strokeStyle='#201534';g.stroke()}}
+for(let i=1;i<175;i++){let x=i*173%1280,y=i*i*71%720,r=1+i%3;oval(x,y,r,r,'#fffeee');if(i%12==0){oval(x,y,3,16,'white');oval(x,y,14,3,'white')}}
+g.save();g.translate(260+n*33,420);g.rotate(-.32);oval(0,0,156,156,'#ff9878',10);g.save();g.clip();for(let i=-3;i<4;i++)oval(0,i*53,190,12,'#ffcb80');g.restore();g.beginPath();g.ellipse(0,0,265,48,0,-.34,3.48);g.strokeStyle='#ffdf9b';g.lineWidth=23;g.stroke();g.restore()
+g.translate(870-65*n,400);g.rotate([-.15,.24,-.25,.1][n]);let ink='#201534',fur='#ffac4c'
+oval(0,307,211,188,'#9672ff',14);oval(-183,262,77,137,'#dedbff',12,-.7);oval(185,259,78,145,'#dedbff',12,.7)
+oval(0,0,287,282,'#e1e5ff',15);oval(0,0,254,248,'#35305e',13)
+for(let d of [-1,1]){g.beginPath();g.moveTo(d*200,-30);g.lineTo(d*161,-193);g.lineTo(d*47,-102);g.closePath();g.fillStyle=fur;g.fill();g.lineWidth=12;g.strokeStyle=ink;g.stroke()}
+oval(0,38,209,164,fur,10);oval(0,117,144,78,'#ffedc6')
+for(let d of [-1,1]){oval(91*d,19,32,n==3?6:45,ink);if(n!=3)oval(91*d-6,4,11,13,'white');oval(d*147,74,31,15,'#ff7961');for(let j=0;j<2;j++){g.beginPath();g.moveTo(167*d,75+j*25);g.lineTo(233*d,59+j*45);g.lineWidth=8;g.stroke()}}
+oval(0,65,17,12,ink);oval(0,110,28,[14,38,25,34][n],ink);oval(0,119,17,9,'#fa7297');oval(0,257,108,35,'#65f4da',10);oval(-204,-155,51,14,'#ffffffbd',0,-.85)
+return a}
+
+function draw(g,c){
+let a=c.img,r=(c.fit==='전체 보이기'?Math.min:Math.max)(1280/a.width,720/a.height),w=a.width*r,h=a.height*r
+g.fillStyle='#161526';g.fillRect(0,0,1280,720);g.drawImage(a,(1280-w)/2,(720-h)/2,w,h)
+let s=+c.size,lines=[''];g.font='900 '+s+'px "Malgun Gothic",sans-serif'
+for(let ch of c.line.trim().replace(/\s+/g,' ')){if(g.measureText(lines.at(-1)+ch).width>1100)lines.push(ch);else lines[lines.length-1]+=ch}
+if(!lines[0])return
+let width=Math.max(...lines.map(l=>g.measureText(l).width))+76,height=lines.length*s*1.28+38,x=Math.min(1260-width/2,Math.max(width/2+20,c.x)),y=Math.min(667-height/2,Math.max(height/2+20,c.y)),bubble=c.mode==='말풍선'
+g.lineWidth=7;g.strokeStyle='#161323';g.lineJoin='round'
+if(c.mode!=='강조 글씨'){g.fillStyle=bubble?'#fffdf5':'#080812ce';g.beginPath();g.roundRect(x-width/2,y-height/2,width,height,bubble?height*.41:12);g.fill();if(bubble){g.stroke();g.beginPath();g.moveTo(x-24,y+height/2-4);g.lineTo(x+21,y+height/2+31);g.lineTo(x+14,y+height/2-6);g.fill();g.stroke()}}
+g.textAlign='center';g.textBaseline='middle';g.fillStyle=bubble?'#161323':'white'
+lines.forEach((l,i)=>{let b=y+(i-(lines.length-1)/2)*s*1.28;if(c.mode==='강조 글씨')g.strokeText(l,x,b);g.fillText(l,x,b)})}
+function paint(){let c=cuts[index];draw(ctx,c);let t=$('t'+index).getContext('2d');t.drawImage(screenC,0,0,320,180);$('count').textContent=cuts.filter(c=>!c.demo).length+' / 4  내 그림';$('summary').textContent=$('count').textContent+' · '+(buf?'음악 포함':'음악 없음')+(cuts.some(c=>c.demo)?' · 예시 그림이 포함돼요.':'')}
+function select(i){index=i;ids.forEach(k=>$(k).value=cuts[i][k]);$('which').textContent='0'+(i+1)+'  컷 편집';[...$('strip').children].forEach((e,j)=>e.classList.toggle('on',i===j));paint();if($('kind').selectedIndex===1)build()}
+for(let i=0;i<4;i++){let b=document.createElement('button');b.innerHTML='<canvas width=320 height=180 id=t'+i+'></canvas><span>0'+(i+1)+'</span>';b.onclick=()=>{stop();select(i);tab(1)};$('strip').append(b)}
+function nextTab(n){tab(n);document.querySelector('nav').scrollIntoView({block:'nearest'})}
+function tab(n){for(let j=0;j<3;j++){$('p'+j).hidden=j!==n;document.querySelectorAll('nav button')[j].classList.toggle('on',j===n)}}
+const presets=[$('hero').defaultValue,'단정한 검은 단발에 노란 가방을 멘 교복 차림의 고등학생','은빛 곱슬머리에 낡은 회중시계를 목에 건 시간 여행자','파란색 브리지 머리에 별 모양 핀을 꽂은 밴드 보컬','빨간 망토를 두르고 은색 식판을 방패로 든 학생','초록색 후드에 별이 빛나는 지팡이를 든 마법사','화면에 표정이 뜨는 네모난 얼굴에 교복을 입은 로봇','갈색 체크무늬 모자와 둥근 안경을 쓴 햄스터 탐정','']
+let drafts=[...presets]
+$('heroChoice').onchange=()=>{let n=$('heroChoice').selectedIndex;$('hero').value=drafts[n];build();if(n===presets.length-1)$('hero').focus()}
+$('hero').addEventListener('input',()=>{drafts[$('heroChoice').selectedIndex]=v('hero');dirty=true})
+function resetAll(init=false){if(!init&&!confirm('현재 작품을 지우고 예시로 돌아갈까요?'))return;stop();drafts=[...presets];clearAudio();document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.tagName==='SELECT')e.selectedIndex=0;else if(e.type!=='file')e.value=e.defaultValue});cuts=['급식실이 어디더라?','지구가 왜 저기 있지?','오늘 급식… 참치인데!','우주 배달 되나요?'].map((line,i)=>({line,img:sample(i),demo:true,x:333,y:136,size:51,mode:'말풍선',fit:'화면 채우기'}));[3,2,1,0].forEach(select);tab(1);build();music();dirty=false}
+ids.forEach(k=>$(k).oninput=()=>{cuts[index][k]=v(k);dirty=true;paint()})
+function position(e){if(active)return;let r=screenC.getBoundingClientRect();Object.assign(cuts[index],{x:(e.clientX-r.left)*1280/r.width,y:(e.clientY-r.top)*720/r.height});dirty=true;paint()}
+screenC.onpointerdown=e=>{screenC.setPointerCapture(e.pointerId);position(e)};screenC.onpointermove=e=>{if(screenC.hasPointerCapture(e.pointerId))position(e)}
+function move(d){let j=index+d;if(!cuts[j])return say('여기가 마지막 또는 첫 장면이에요.');[cuts[j],cuts[index]]=[cuts[index],cuts[j]];dirty=true;paint();select(j)}
+function pick(m){op=m;$('files').multiple=m==='many';$('files').value='';$('files').click()}
+$('files').onchange=async e=>{let list=[...e.target.files],i=index,how=op;if(list.length!==(how==='many'?4:1))return say('이미지 4장을 선택하세요.');try{
+let imgs=await Promise.all(list.map(f=>createImageBitmap(f))),arr=how==='split'?Array(4).fill(imgs[0]):imgs
+arr.forEach((img,j)=>{let split=how==='split',w=img.width/(split?2:1),h=img.height/(split?2:1),r=Math.min(1,1920/Math.max(w,h)),a=make(Math.max(1,w*r),Math.max(1,h*r));a.getContext('2d').drawImage(img,split?j%2*w:0,split?Math.floor(j/2)*h:0,w,h,0,0,a.width,a.height);let k=how==='one'?i:j,c=cuts[k];if(c.demo){c.line='';c.x=640;c.y=570;c.fit='전체 보이기'}c.img=a;c.demo=false;select(k)})
+imgs.forEach(b=>b.close());select(how==='one'?i:0);dirty=true;tab(1);say('그림을 넣었어요. 대사를 입력하세요.')}catch{say('그림을 읽지 못했어요. PNG나 JPG로 다시 시도하세요.')} }
+function roll(){for(let [id,a] of [['topic',['지각 1분 전','고등학교 첫 등교','졸업식 날 사라진 친구','급식실에 좀비가 나타났다','10년 후 동창회','시험 전날로 돌아갔다']],['genre',['공포 스릴러','재난 영화','청춘 로맨스','막장 드라마','판타지','반전 코미디']]])$(id).value=a.filter(x=>x!==v(id)).sort(()=>Math.random()-.5)[0];build();say('미션을 뽑았어요! 주인공도 바꿔 보세요.')}
+function build(){let n=$('kind').selectedIndex,single=n===1;$('sceneLabel').textContent=single?(index+1)+'컷의 표정·행동·배경 (선택)':'꼭 넣을 장면 (선택)';$('sceneHint').textContent=(single?'선택한 컷에만 요청해요.':'네 컷 중 어울리는 한 컷에 넣도록 요청해요.')+' 비워 두면 AI가 정해요.';$('prompt').value=[v('genre'),v('topic'),v('hero'),v('styleName'),v('action').trim()?(single?'이 컷에서 보여 줄 모습: ':'네 컷 중 어울리는 한 컷에만 넣을 장면: ')+v('action').trim():''].filter(Boolean).join(' · ')+'. '+['같은 주인공의 발단, 전개, 위기, 반전 결말을 가로 16:9 한 장에 정확히 같은 크기의 2행 2열 웹툰으로 그려줘. 왼쪽 위부터 읽는 순서로 여백, 글자, 말풍선 없이.','4컷 중 '+(index+1)+'번째 '+['시작','전개','위기','반전 결말'][index]+' 장면만 가로 16:9로 그려줘. 글자와 말풍선 없이.','4컷 웹툰 줄거리를 만들고 각 장면 설명과 20자 이내의 대사를 작성해줘. 마지막은 의외의 반전으로.'][n]}
+for(let k of ['topic','hero','genre','styleName','action','kind'])$(k).oninput=build
+function music(){$('musicPrompt').value=v('mood')+' 스타일의 독창적인 웹툰 배경음악. 시작부터 분위기가 선명하게 느껴지도록, 보컬 없이 첫 20초에 집중해 줘.'}
+$('mood').onchange=music
+async function copyText(id){$(id).select();try{await navigator.clipboard.writeText(v(id));say('복사했어요!')}catch{say(document.execCommand('copy')?'복사했어요!':'Ctrl+C를 눌러 복사하세요.')}}
+function clearAudio(){stop();buf=null;$('track').textContent='선택한 음악이 없어요.';$('start').max=0;$('start').value=0;$('offset').textContent='';$('song').value='';if(cuts.length)paint()}
+$('song').onchange=async e=>{let f=e.target.files[0];if(!f)return;stop();try{ac??=new AudioContext();let b=await ac.decodeAudioData(await f.arrayBuffer());buf=b;$('track').textContent=f.name+' · '+b.duration.toFixed(1)+'초';$('start').max=Math.max(0,b.duration-.1);$('start').value=0;$('start').oninput();dirty=true;paint();say('음악을 연결했어요. 재생해 보세요.')}catch{say('음악을 읽지 못했어요. MP3 또는 WAV 파일을 확인하세요.')} }
+$('start').oninput=()=>$('offset').textContent=v('start')+'초'
+function download(url,ext){let a=document.createElement('a');a.href=url;a.download=(v('name').trim()||'컷비트')+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)}
+function png(){let a=make(2560,1440),g=a.getContext('2d'),b=make();cuts.forEach((c,i)=>{draw(b.getContext('2d'),c);g.drawImage(b,i%2*1280,Math.floor(i/2)*720)});a.toBlob(b=>download(URL.createObjectURL(b),'png'));$('save').close()}
+function time(t){$('clock').textContent='00:'+String(Math.floor(t)).padStart(2,'0')+' / 00:20';$('fill').style.width=t*5+'%'}
+function stop(done=false){cancelAnimationFrame(frame);active=false;if(src){src.stop();src.disconnect();src=null}gain?.disconnect();if(rec&&rec.state!=='inactive'){rec.keep=done;rec.stop();if(!done)say('영상 저장을 취소했어요.')}rec=null;busy=false;document.querySelectorAll('header,aside,#strip,section>.row:not(.controls),.controls:last-of-type').forEach(e=>e.inert=false);$('play').disabled=false;$('play').textContent='▶ 재생';time(done?20:0);if(cuts.length)paint()}
+async function run(save){stop();try{
+active=true;busy=save;document.querySelectorAll('header,aside,#strip,section>.row:not(.controls),.controls:last-of-type').forEach(e=>e.inert=true);$('play').disabled=true;$('play').textContent=save?'저장 중…':'재생 중';if(buf){await ac.resume();if(!active)return;src=ac.createBufferSource();src.buffer=buf;src.loop=true;gain=ac.createGain();gain.gain.value=v('volume')/100;src.connect(gain);gain.connect(ac.destination)}
+draw(ctx,cuts[0]);if(save){let stream=screenC.captureStream(25);if(buf){let dest=ac.createMediaStreamDestination();gain.connect(dest);stream.addTrack(dest.stream.getAudioTracks()[0])}
+let r=rec=new MediaRecorder(stream,{mimeType:'video/webm',videoBitsPerSecond:3500000}),parts=[];r.ondataavailable=e=>parts.push(e.data);r.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(r.keep&&parts.length){download(URL.createObjectURL(new Blob(parts,{type:'video/webm'})),'webm');say('다운로드 폴더에서 영상을 확인하세요.')}};r.onerror=()=>{stop();say('영상 저장 실패 · Chrome에서 다시 시도하세요.')};r.start(1000)}
+src?.start(0,+v('start'));let start=performance.now();function tick(){let t=(performance.now()-start)/1000;if(t>=20)return stop(true);draw(ctx,cuts[Math.floor(t/5)]);time(t);frame=requestAnimationFrame(tick)}tick()
+}catch(e){stop();say('재생 또는 녹화를 시작하지 못했어요. Chrome 또는 Edge를 사용하세요.')}}
+document.onvisibilitychange=()=>{if(active&&document.hidden){stop();say('탭 이동으로 중단됐어요. 다시 시작하세요.')}}
+window.onbeforeunload=e=>{if(dirty||active){e.preventDefault();e.returnValue=''}}
+resetAll(true)
+</script></html>
