@@ -1,8 +1,8 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>컷비트 v1.3 · AI 웹툰 스튜디오</title>
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>컷비트 v1.4 · AI 웹툰 스튜디오</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101017;color:#f5f4ff;font:15px/1.55 "Malgun Gothic",sans-serif;--mint:#62f5cb;--vio:#b89aff}header,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:14px 4%;border-bottom:1px solid #30303f;background:#17171f}b{font-size:23px;letter-spacing:-1px}i{background:var(--mint);color:#12121c;padding:3px 8px;border-radius:9px;margin-right:7px}small,p,label{color:#babaCE;font-size:13px}button,input,select,textarea{border:1px solid #39394b;background:#292937;color:white;font:inherit;padding:10px 12px;border-radius:10px;min-width:0}button{font-weight:bold;cursor:pointer;font-size:14px}button:hover{border-color:var(--mint);filter:brightness(1.13)}.mint{background:var(--mint);color:#111626}.purple{background:#7953e9}input,select,textarea{background:#13131d;width:100%;margin:5px 0 10px}input[type=range]{accent-color:var(--vio);padding:0}main{max-width:1340px;margin:auto;padding:24px 4%;display:grid;grid-template-columns:1.8fr 1fr;gap:24px}aside,section{min-width:0}aside{background:#1b1b27;padding:18px;border-radius:18px;border:1px solid #313142;align-self:start}nav{gap:0;margin-bottom:18px}nav button{flex:1;border:0;border-radius:0;border-bottom:2px solid #383747;background:transparent;color:#a8a7bb;padding:10px 2px}nav .on{border-color:var(--mint);color:var(--mint)}h2{font-size:19px;margin:8px 0 12px}h3{font-size:14px;color:var(--vio);margin:18px 0 8px}.grow{flex:1}.wide{width:100%}canvas{width:100%;display:block;border-radius:14px}#screen{touch-action:none;cursor:move}#strip{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}#strip button{position:relative;padding:3px;background:#1b1c26;border:2px solid transparent}#strip canvas{border-radius:6px}#strip .on{border-color:var(--mint)}#strip span{position:absolute;left:5px;top:5px;background:#111220cf;padding:1px 6px;border-radius:5px;font-size:11px}.controls{margin:12px 0 20px}.controls input{margin:0}#name{font-weight:bold;font-size:21px;background:none;border:1px solid transparent;padding-left:0}#name:hover{border-color:#45455d}#msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#ebe6ff;color:#1e1639;padding:12px 22px;border-radius:14px;z-index:10}#msg:empty,[hidden]{display:none!important}textarea{resize:vertical}#story{color:var(--mint)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}#bar{height:4px;background:#353544;border-radius:4px;overflow:hidden}#fill{background:var(--mint);height:100%}details{margin-top:16px;color:#c1c1d6;font-size:13px}summary{cursor:pointer}dialog{background:#232331;color:white;border:1px solid #535169;border-radius:18px;width:min(430px,94vw)}dialog::backdrop{background:#080816cc}@media(max-width:850px){main{grid-template-columns:1fr;padding:12px}header small{display:none}header{gap:5px}button{font-size:13px;padding:9px}b{font-size:19px}}
-</style>
-<header><b><i>▶</i>컷비트</b><small>AI 웹툰 스튜디오 · v1.3</small><div class=grow></div><button onclick="resetAll()">새 작품</button><button onclick="$('guide').showModal()">사용법</button><button class=mint onclick="$('save').showModal()">↓ 작품 저장</button></header>
+dialog{max-width:calc(100vw - 24px);max-height:88vh;overflow:auto}#ready a{display:block;text-align:center;padding:12px;border-radius:12px;color:#101624;background:#7ef1cb;font-weight:700;margin:10px 0}#ready [hidden],#save [hidden]{display:none!important}#ready p{overflow-wrap:anywhere}#ready video,#ready img{width:100%;max-height:29vh;object-fit:contain;background:#131624}#ready a.secondary{background:transparent;color:#8fffe0;border:1px solid #536377}#ready h2{margin-top:0}</style>
+<header><b><i>▶</i>컷비트</b><small>AI 웹툰 스튜디오 · v1.4</small><div class=grow></div><button onclick="resetAll()">새 작품</button><button onclick="$('guide').showModal()">사용법</button><button class=mint onclick="$('save').showModal()">↓ 작품 저장</button></header>
 <main><section><div class=row><input id=name class=grow maxlength=36 value="우주로 간 급식 원정대" aria-label="작품 제목"><small id=count></small></div>
 <canvas id=screen width=1280 height=720></canvas>
 <div class="row controls"><button class=purple id=play onclick="run(false)">▶ 재생</button><div id=bar class=grow><div id=fill></div></div><small id=clock>00:00 / 00:20</small><button onclick="stop()">■ 정지</button></div>
@@ -38,7 +38,12 @@
 <textarea id=musicPrompt rows=4></textarea><button class=wide onclick="copyText('musicPrompt')">음악 요청문 복사</button><p>사용이 허용된 AI 작곡 도구에서 만든 음악이나 선생님이 제공한 음원을 사용하세요. 짧은 음악은 반복됩니다.</p><button class='wide mint' onclick="$('save').showModal()">작품 저장하기 →</button></div>
 <details><summary>저장과 개인정보 안내</summary>작업은 이 탭 안에서만 유지돼요. 새로고침 전에 저장하세요. 실명이나 친구 사진은 쓰지 마세요. 다운로드한 작품만 선생님께 제출하세요.</details></aside></main>
 <dialog id=guide><h2>처음 만드는 20초 웹툰</h2>① AI 기획에서 사건을 뽑고 주인공을 정하세요.<p>② 요청문을 복사해 외부 AI에서 이미지를 만드세요. 2×2 그림은 같은 크기의 네 칸으로 준비하세요.</p>③ 그림을 불러와 각 컷을 누르고 대사를 바꾸세요.<p>④ 음악 탭에서 예시를 적용하거나 파일을 넣고 재생해 본 뒤 작품 저장을 누르세요.</p>⑤ 다운로드한 파일을 열어 확인한 뒤 제출하세요.<br><br><button class=mint onclick="$('guide').close()">시작하기</button></dialog>
-<dialog id=save><h2>작품 저장</h2><p id=summary></p><button class="wide mint" onclick="$('save').close();run(true)">영상 저장 · WebM</button><p>저장하는 20초 동안 이 탭을 열어 두세요. Chrome 또는 Edge를 권장합니다.</p><button class=wide onclick="png()">4컷 이미지 저장 · PNG</button><p>이미지에는 음악이 포함되지 않아요.</p><button onclick="$('save').close()">닫기</button></dialog>
+<dialog id=save><h2>작품 저장</h2><p id=summary></p><button class="wide mint" onclick="$('save').close();run(true)">영상 만들기 · 20초</button><p>저장하는 20초 동안 이 탭을 열어 두세요. 완성 화면에서 다운로드 또는 공유를 눌러 주세요.</p><button class=wide onclick="png()">4컷 이미지 저장 · PNG</button><p>이미지에는 음악이 포함되지 않아요.</p><button id=again class=wide hidden onclick="openResult()">마지막 완성 파일 다시 열기</button><button onclick="$('save').close()">닫기</button></dialog>
+<dialog id=ready><h2>파일이 준비됐어요</h2><div id=preview></div><p id=filename></p>
+<button id=shareFile class="wide mint" hidden>공유 · 파일에 저장</button>
+<a id=getFile>다운로드</a><p id=saveHint role=status></p>
+<a class=secondary id=viewFile target=_blank rel=noopener>새 창에서 파일 열기</a>
+<button onclick="$('ready').close()">편집으로 돌아가기</button></dialog>
 <input hidden type=file id=files accept="image/png,image/jpeg,image/webp"><input hidden type=file id=song accept="audio/*"><div id=msg role=status></div>
 <script>
 const $=id=>document.getElementById(id),v=id=>$(id).value,screenC=$('screen'),ctx=screenC.getContext('2d'),ids=['line','mode','size','fit']
@@ -80,7 +85,7 @@ const presets=[$('hero').defaultValue,'단정한 검은 단발에 노란 가방�
 let drafts=[...presets]
 $('heroChoice').onchange=()=>{let n=$('heroChoice').selectedIndex;$('hero').value=drafts[n];build();if(n===presets.length-1)$('hero').focus()}
 $('hero').addEventListener('input',()=>{drafts[$('heroChoice').selectedIndex]=v('hero');dirty=true})
-function resetAll(init=false){if(!init&&!confirm('현재 작품을 지우고 예시로 돌아갈까요?'))return;stop();drafts=[...presets];clearAudio();document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.tagName==='SELECT')e.selectedIndex=0;else if(e.type!=='file')e.value=e.defaultValue});cuts=['급식실이 어디더라?','지구가 왜 저기 있지?','오늘 급식… 참치인데!','우주 배달 되나요?'].map((line,i)=>({line,img:sample(i),demo:true,x:333,y:136,size:51,mode:'말풍선',fit:'화면 채우기'}));[3,2,1,0].forEach(select);tab(1);build();music();dirty=false}
+function resetAll(init=false){if(!init&&!confirm('현재 작품을 지우고 예시로 돌아갈까요?'))return;discardFile();stop();drafts=[...presets];clearAudio();document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.tagName==='SELECT')e.selectedIndex=0;else if(e.type!=='file')e.value=e.defaultValue});cuts=['급식실이 어디더라?','지구가 왜 저기 있지?','오늘 급식… 참치인데!','우주 배달 되나요?'].map((line,i)=>({line,img:sample(i),demo:true,x:333,y:136,size:51,mode:'말풍선',fit:'화면 채우기'}));[3,2,1,0].forEach(select);tab(1);build();music();dirty=false}
 ids.forEach(k=>$(k).oninput=()=>{cuts[index][k]=v(k);dirty=true;paint()})
 function position(e){if(active)return;let r=screenC.getBoundingClientRect();Object.assign(cuts[index],{x:(e.clientX-r.left)*1280/r.width,y:(e.clientY-r.top)*720/r.height});dirty=true;paint()}
 screenC.onpointerdown=e=>{screenC.setPointerCapture(e.pointerId);position(e)};screenC.onpointermove=e=>{if(screenC.hasPointerCapture(e.pointerId))position(e)}
@@ -99,16 +104,67 @@ async function copyText(id){$(id).select();try{await navigator.clipboard.writeTe
 function clearAudio(){stop();buf=null;$('track').textContent='선택한 음악이 없어요.';$('start').max=0;$('start').value=0;$('offset').textContent='';$('song').value='';if(cuts.length)paint()}
 $('song').onchange=async e=>{let f=e.target.files[0];if(!f)return;stop();try{ac??=new AudioContext();let b=await ac.decodeAudioData(await f.arrayBuffer());buf=b;$('track').textContent=f.name+' · '+b.duration.toFixed(1)+'초';$('start').max=Math.max(0,b.duration-.1);$('start').value=0;$('start').oninput();dirty=true;paint();say('음악을 연결했어요. 재생해 보세요.')}catch{say('음악을 읽지 못했어요. MP3 또는 WAV 파일을 확인하세요.')} }
 $('start').oninput=()=>$('offset').textContent=v('start')+'초'
-function download(url,ext){let a=document.createElement('a');a.href=url;a.download=(v('name').trim()||'컷비트')+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)}
-function png(){let a=make(2560,1440),g=a.getContext('2d'),b=make();cuts.forEach((c,i)=>{draw(b.getContext('2d'),c);g.drawImage(b,i%2*1280,Math.floor(i/2)*720)});a.toBlob(b=>download(URL.createObjectURL(b),'png'));$('save').close()}
+
+let savedFile=null,fileURL=null
+const mobileDevice=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0||/Android|iPhone|iPad/i.test(navigator.userAgent)
+function discardFile(){
+ $('preview').replaceChildren();if(fileURL)URL.revokeObjectURL(fileURL);fileURL=savedFile=null;$('again').hidden=true
+}
+function openResult(){
+ if(!savedFile)return
+ $('save').close();$('ready').showModal();$('ready').scrollTop=0
+}
+$('ready').onclose=()=>$('preview').querySelector('video')?.pause()
+function failFile(){
+ if(!$('save').open)$('save').showModal()
+ $('summary').textContent='영상을 만들 수 없어요. 지금 작품은 아래 PNG로 보관하세요. 다음 작업은 Safari 또는 Chrome에서 시작해 주세요.'
+}
+function result(blob,ext){
+ if(!blob?.size){say('파일을 만들지 못했어요. 다시 시도해 주세요.');return}
+ discardFile()
+ const name=(v('name').trim().replace(/[\\/:*?"<>|]/g,'_')||'컷비트')+'.'+ext
+ fileURL=URL.createObjectURL(blob);savedFile=blob
+ const el=document.createElement(ext==='png'?'img':'video')
+ if(ext!=='png'){el.controls=true;el.playsInline=true;el.preload='metadata'}
+ el.src=fileURL;$('preview').append(el)
+ $('filename').textContent=name+' · '+(blob.size/1048576).toFixed(1)+' MB'
+ $('getFile').href=$('viewFile').href=fileURL;$('getFile').download=name
+ $('getFile').textContent=ext.toUpperCase()+' 다운로드'
+ $('again').hidden=false;$('shareFile').hidden=true
+ try{let f=new File([blob],name,{type:blob.type});if(navigator.share&&navigator.canShare?.({files:[f]})){savedFile=f;$('shareFile').hidden=false}}catch{}
+ $('saveHint').textContent='아이폰은 공유 → 파일에 저장, 갤럭시는 다운로드 → 내 파일에서 확인하세요. 저장이 안 되면 새 창에서 열어 공유해 보세요.'
+ if(mobileDevice)openResult()
+ else{$('save').close();$('getFile').click();say('다운로드가 안 되면 작품 저장에서 마지막 완성 파일을 다시 열어 주세요.')}
+}
+$('shareFile').onclick=async()=>{try{await navigator.share({files:[savedFile]})}catch(e){if(e.name!=='AbortError')$('saveHint').textContent='공유할 수 없어요. 다운로드하거나 새 창에서 열어 주세요.'}}
+function recorderFor(stream){
+ let preferred=stream.getAudioTracks().length?'video/mp4;codecs=avc1.42E01F,mp4a.40.2':'video/mp4;codecs=avc1.42E01F'
+ let types=mobileDevice?[preferred,'video/mp4','video/webm']:['video/webm','video/mp4']
+ for(let type of [...types,'']){
+ try{
+ if(type&&!MediaRecorder.isTypeSupported(type))continue
+ let r=new MediaRecorder(stream,{...(type?{mimeType:type}:{}),videoBitsPerSecond:mobileDevice?2400000:3500000}),parts=[]
+ r.ondataavailable=e=>{if(e.data.size)parts.push(e.data)}
+ r.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(!r.keep)return
+ if(!parts.length)return failFile()
+ let mime=(parts[0].type||r.mimeType||type).split(';')[0]
+ if(!['video/mp4','video/webm'].includes(mime))return failFile()
+ result(new Blob(parts,{type:mime}),mime.split('/')[1])}
+ r.onerror=()=>{r.keep=false;if(rec===r){stop();failFile()}stream.getTracks().forEach(t=>t.stop())}
+ r.start();return r
+ }catch{}
+ }
+ throw Error('unsupported')
+}
+function png(){let a=make(2560,1440),g=a.getContext('2d'),b=make();cuts.forEach((c,i)=>{draw(b.getContext('2d'),c);g.drawImage(b,i%2*1280,Math.floor(i/2)*720)});a.toBlob(b=>result(b,'png'));$('save').close()}
 function time(t){$('clock').textContent='00:'+String(Math.floor(t)).padStart(2,'0')+' / 00:20';$('fill').style.width=t*5+'%'}
 function stop(done=false){endListen();cancelAnimationFrame(frame);active=false;if(src){src.stop();src.disconnect();src=null}gain?.disconnect();if(rec&&rec.state!=='inactive'){rec.keep=done;rec.stop();if(!done)say('영상 저장을 취소했어요.')}rec=null;busy=false;document.querySelectorAll('header,aside,#strip,section>.row:not(.controls),.controls:last-of-type').forEach(e=>e.inert=false);$('play').disabled=false;$('play').textContent='▶ 재생';time(done?20:0);if(cuts.length)paint()}
-async function run(save){stop();try{
+async function run(save){stop();let stream;try{
 active=true;busy=save;document.querySelectorAll('header,aside,#strip,section>.row:not(.controls),.controls:last-of-type').forEach(e=>e.inert=true);$('play').disabled=true;$('play').textContent=save?'저장 중…':'재생 중';if(buf){await ac.resume();if(!active)return;src=ac.createBufferSource();src.buffer=buf;src.loop=true;gain=ac.createGain();gain.gain.value=v('volume')/100;src.connect(gain);gain.connect(ac.destination)}
-draw(ctx,cuts[0]);if(save){let stream=screenC.captureStream(25);if(buf){let dest=ac.createMediaStreamDestination();gain.connect(dest);stream.addTrack(dest.stream.getAudioTracks()[0])}
-let r=rec=new MediaRecorder(stream,{mimeType:'video/webm',videoBitsPerSecond:3500000}),parts=[];r.ondataavailable=e=>parts.push(e.data);r.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(r.keep&&parts.length){download(URL.createObjectURL(new Blob(parts,{type:'video/webm'})),'webm');say('다운로드 폴더에서 영상을 확인하세요.')}};r.onerror=()=>{stop();say('영상 저장 실패 · Chrome에서 다시 시도하세요.')};r.start(1000)}
+draw(ctx,cuts[0]);if(save){stream=screenC.captureStream(25);if(buf){let dest=ac.createMediaStreamDestination();gain.connect(dest);stream.addTrack(dest.stream.getAudioTracks()[0])}
+rec=recorderFor(stream)}
 src?.start(0,+v('start'));let start=performance.now();function tick(){let t=(performance.now()-start)/1000;if(t>=20)return stop(true);draw(ctx,cuts[Math.floor(t/5)]);time(t);frame=requestAnimationFrame(tick)}tick()
-}catch(e){stop();say('재생 또는 녹화를 시작하지 못했어요. Chrome 또는 Edge를 사용하세요.')}}
+}catch(e){stop();stream?.getTracks().forEach(t=>t.stop());if(save)failFile();else say('재생을 시작할 수 없어요. 음악을 다시 선택하세요.')}}
 document.onvisibilitychange=()=>{if(document.hidden)endListen();if(active&&document.hidden){stop();say('탭 이동으로 중단됐어요. 다시 시작하세요.')}}
 window.onbeforeunload=e=>{if(dirty||active){e.preventDefault();e.returnValue=''}}
 const presetsAudio=[
